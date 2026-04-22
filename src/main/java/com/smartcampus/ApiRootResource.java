@@ -9,15 +9,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Path("/")
-public class DiscoveryResource {
+@Produces(MediaType.APPLICATION_JSON)
+public class ApiRootResource {
 
     @GET
-    @Produces(MediaType.APPLICATION_JSON)
     public Map<String, Object> getApiInfo() {
 
         Map<String, Object> response = new HashMap<>();
 
-        response.put("api", "Smart Campus API");
         response.put("version", "v1");
         response.put("contact", "admin@smartcampus.com");
 
